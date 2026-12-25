@@ -4,5 +4,5 @@ The commit [$GITHUB_SHA](https://github.com/$GITHUB_REPOSITORY/commit/$GITHUB_SH
 
 It was fixed by Scalafmt, as it would be locally by:
 ```
-sbt scalafmtAll
+sbt scalafmtRepo
 ```
