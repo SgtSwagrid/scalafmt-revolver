@@ -80,7 +80,9 @@ Once created, add it as a repository secret named `GH_TOKEN` under:
 Once installed, the linter runs automatically on every push and pull request targeting the default branch.
 No further configuration is required beyond having a `.scalafmt.conf` in your repository.
 It runs the native image of the Scalafmt version which that names, so needs neither Java nor sbt,
-and checks what `sbt scalafmtCheckAll` would: the Scala sources under each `src` directory, other than resources.
+and checks what `sbt scalafmtCheckRepo` would (in sbt-scalafmt 2.6.2 or later): every Scala file in your repository,
+the build definition included (`*.sbt` and `project/*.scala`), other than those in a directory named `target` or beginning with a dot.
+To leave anything else out, name it in `project.excludePaths` in your `.scalafmt.conf`.
 
 If a formatting violation is detected:
 - On a **pull request**, the fix is committed directly to the PR branch and the workflow passes.
