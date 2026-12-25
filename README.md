@@ -86,6 +86,8 @@ To leave anything else out, name it in `project.excludePaths` in your `.scalafmt
 
 If a formatting violation is detected:
 - On a **pull request**, the fix is committed directly to the PR branch and the workflow passes.
+  The commit names the author of the branch's last commit as its author, and `github-actions[bot]` as its committer,
+  so that a tool which stops updating its branch once someone else has committed to it (as Scala Steward does) carries on.
 - On a **push to main**, a new pull request is opened with the fix applied.
 
 The workflow can also be triggered manually from the **Actions** tab using `workflow_dispatch`.

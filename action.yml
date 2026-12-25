@@ -71,12 +71,25 @@ runs:
         xargs -0 -r "$RUNNER_TEMP/scalafmt-revolver/scalafmt" --non-interactive \
           --respect-project-filters < "$RUNNER_TEMP/scalafmt-revolver/sources"
 
-    # A pull request is given the fix as a commit of its own.
+    # The author of the branch's last commit, who the fix is attributed to, so
+    # that the branch still has one author if it had one. A tool that stops
+    # updating its own branch once somebody else has committed to it, as Scala
+    # Steward does, then carries on.
+    - name: Read the last commit's author
+      id: author
+      if: steps.check.outputs.formatted == 'false' && github.event_name == 'pull_request'
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: echo "author=$(git log -1 --format='%an <%ae>')" >> "$GITHUB_OUTPUT"
+
+    # A pull request is given the fix as a commit of its own, which names
+    # `github-actions[bot]` as its committer.
     - name: Commit formatting
       if: steps.check.outputs.formatted == 'false' && github.event_name == 'pull_request'
       uses: stefanzweifel/git-auto-commit-action@v7
       with:
         commit_message: "[linter] Fixed code style violations with Scalafmt."
+        commit_author: ${{ steps.author.outputs.author }}
         repository: ${{ inputs.directory }}
 
     # Anything else is offered it in a pull request.
