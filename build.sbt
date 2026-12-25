@@ -1,1 +1,1 @@
-scalaVersion := "3.10.1"
+scalaVersion   :=    "3.10.1"
